@@ -5,6 +5,14 @@ function unlockDiary() {
   if (input === PASSWORD) {
     document.getElementById("lock-screen").style.display = "none";
     document.getElementById("diary-app").style.display = "block";
+
+    const music = document.getElementById("bg-music");
+    music.volume = 0.3; // soft volume
+    music.play(); // 🎵 starts
+
+    for (let i = 0; i < 30; i++) {
+      setTimeout(createPetal, i * 500); // 🌸 slowly appears
+    }
   } else {
     alert("Wrong password! 🧚‍♀️ Try again.");
   }
@@ -21,27 +29,6 @@ function createPetal() {
   setTimeout(() => {
     petal.remove();
   }, 10000);
-}
-
-// Add to unlockDiary()
-for (let i = 0; i < 30; i++) {
-  setTimeout(createPetal, i * 500); // 🌸 slowly appears
-}
-
-
-
-function unlockDiary() {
-  const input = document.getElementById("password").value;
-  if (input === PASSWORD) {
-    document.getElementById("lock-screen").style.display = "none";
-    document.getElementById("diary-app").style.display = "block";
-
-    const music = document.getElementById("bg-music");
-    music.volume = 0.3; // soft volume
-    music.play(); // 🎵 starts
-  } else {
-    alert("Wrong password! 🧚‍♀️ Try again.");
-  }
 }
 
 

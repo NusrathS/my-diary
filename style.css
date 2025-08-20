@@ -1,10 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat&display=swap');
+
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Georgia', cursive;
+  font-family: 'Caveat', cursive;
   text-align: center;
   color: #3c2a21;
-  background-color: #fff;
+  background-color: #fdfaf6; /* Lighter, warmer background */
 }
 
 #lock-screen {
@@ -23,19 +25,20 @@ body {
   background-image: url('Me_dairy.jpg');
   background-size: cover;
   background-position: center;
-  filter: blur(5px); /* ✨ dreamy blur */
+  filter: blur(8px); /* Increased blur for more focus on the overlay */
   z-index: 1;
 }
 
 .overlay {
   position: relative;
-  z-index: 2; /* 💡 higher layer = not blurred */
-  background-color: rgba(255, 255, 255, 0.8);
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  z-index: 2;
+  background-color: rgba(255, 255, 255, 0.85); /* Slightly more opaque */
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
-
 
 .petal {
   position: fixed;
@@ -53,65 +56,90 @@ body {
   }
 }
 
-
 .diary-name {
-  font-size: 2rem;
-  margin-bottom: 10px;
+  font-size: 3.5rem; /* Larger font size */
+  margin-bottom: 15px;
   font-weight: bold;
+  color: #d19c9c;
 }
 
 input[type="password"] {
-  padding: 10px;
-  font-size: 1rem;
-  border: 2px solid #a47551;
+  padding: 12px;
+  font-size: 1.2rem;
+  border: 2px solid #dba5a4;
   border-radius: 10px;
   margin-top: 10px;
+  width: 80%;
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
+  font-family: 'Caveat', cursive;
 }
 
 button {
-  margin-top: 15px;
-  padding: 10px 25px;
+  margin-top: 20px;
+  padding: 12px 30px;
   background-color: #f7c59f;
   border: none;
   border-radius: 10px;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-size: 1.2rem;
+  font-family: 'Caveat', cursive;
+  color: #3c2a21;
 }
 
 button:hover {
   background-color: #e6ac72;
+  transform: scale(1.05); /* Add a little pop on hover */
 }
 
 #diary-app {
   padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 2px dashed #dba5a4;
+  padding-bottom: 10px;
 }
 
 header h1 {
-  font-size: 2rem;
-  margin-bottom: 10px;
+  font-size: 3rem;
+  margin: 0;
+  color: #d19c9c;
 }
 
 textarea {
-  width: 90%;
-  height: 300px;
-  padding: 15px;
-  font-size: 1rem;
-  border: 2px solid #dba5a4;
+  width: 100%;
+  height: 400px;
+  padding: 20px;
+  font-size: 1.5rem;
+  border: none;
   border-radius: 10px;
   background-color: #fffdf6;
+  line-height: 1.6;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+  box-sizing: border-box;
+  font-family: 'Caveat', cursive;
 }
 
 input[type="date"] {
   padding: 10px;
-  font-size: 1rem;
+  font-size: 1.2rem;
   border-radius: 10px;
-  border: 2px solid #a47551;
-  margin-bottom: 10px;
+  border: 2px solid #dba5a4;
+  background-color: #fffdf6;
+  font-family: 'Caveat', cursive;
 }
 
 #status-msg {
-  margin-top: 10px;
+  margin-top: 15px;
   font-style: italic;
-  color: green;
+  color: #a47551;
+  font-size: 1.2rem;
 }
